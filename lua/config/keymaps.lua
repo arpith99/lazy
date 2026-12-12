@@ -15,19 +15,10 @@ del_keymap("n", "<leader>w|")
 
 -- Remove session management defaults that conflict
 del_keymap("n", "<leader>qq")
-del_keymap("n", "<leader>ql")
-del_keymap("n", "<leader>qs")
-del_keymap("n", "<leader>qS")
-del_keymap("n", "<leader>qd")
 
 -- Remove Lazy plugin manager default that conflicts
 del_keymap("n", "<leader>l")
 del_keymap("n", "<leader>L")
-
--- Remove debug/DAP defaults that conflict with <leader>d
-for _, suffix in ipairs({ "a", "b", "c", "C", "d", "e", "g", "h", "i", "o", "O", "p", "r", "s", "t", "u", "w" }) do
-  del_keymap("n", "<leader>d" .. suffix)
-end
 
 -- Remove harpoon defaults that conflict with <leader>h
 del_keymap("n", "<leader>h")
@@ -54,8 +45,8 @@ end, { desc = "Cycle light colorschemes" })
 -- Save and quit shortcuts
 vim.keymap.set({ "n", "i", "v" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save file" })
 vim.keymap.set("n", "<leader>w", "<cmd>wq<cr>", { desc = "Save and quit" })
-vim.keymap.set("n", "<leader>q", "<cmd>qa!<cr>", { desc = "Quit all (force)" })
-vim.keymap.set("n", "<leader>d", "<cmd>q<cr>", { desc = "Quit" })
+vim.keymap.set("n", "<leader>q", "<cmd>confirm qa<cr>", { desc = "Quit all" })
+vim.keymap.set("n", "<leader>z", "<cmd>q<cr>", { desc = "Quit" })
 vim.keymap.set("n", "<leader>a", "<cmd>wqa<cr>", { desc = "Save all and quit" })
 
 -- Window navigation
@@ -69,4 +60,9 @@ vim.keymap.set("n", "gt", "<cmd>bnext<cr>", { desc = "Next buffer" })
 vim.keymap.set("n", "gT", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
 
 -- Trouble LSP at bottom
-vim.keymap.set("n", "<leader>cs", "<cmd>Trouble lsp toggle focus=true win.position=bottom win.size.height=0.2<cr>", { desc = "Trouble LSP (bottom)" })
+vim.keymap.set(
+  "n",
+  "<leader>cs",
+  "<cmd>Trouble lsp toggle focus=true win.position=bottom win.size.height=0.2<cr>",
+  { desc = "Trouble LSP (bottom)" }
+)
