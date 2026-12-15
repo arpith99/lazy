@@ -19,6 +19,14 @@ return {
           map("<leader>rc", "openCargo", "Rust: Open Cargo.toml")
           map("<leader>rp", "parentModule", "Rust: Parent Module")
           map("<leader>ra", "codeAction", "Rust: Code Action")
+          vim.keymap.set("n", "<leader>rb", "<cmd>make build<cr>", { buffer = bufnr, desc = "Rust: cargo build" })
+          vim.keymap.set("n", "<leader>rb", function()
+            vim.cmd("make build")
+            vim.cmd("cwindow")
+          end, { buffer = bufnr, desc = "Rust: cargo build" })
+          vim.keymap.set("n", "<leader>rl", function()
+            vim.cmd.RustLsp({ "runnables", bang = true })
+          end, { buffer = bufnr, desc = "Rust: Rerun last" })
         end,
         default_settings = {
           ["rust-analyzer"] = {

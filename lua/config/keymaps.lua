@@ -44,7 +44,7 @@ end, { desc = "Cycle light colorschemes" })
 
 -- Save and quit shortcuts
 vim.keymap.set({ "n", "i", "v" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save file" })
-vim.keymap.set("n", "<leader>w", "<cmd>wq<cr>", { desc = "Save and quit" })
+vim.keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Save" })
 vim.keymap.set("n", "<leader>q", "<cmd>confirm qa<cr>", { desc = "Quit all" })
 vim.keymap.set("n", "<leader>z", "<cmd>q<cr>", { desc = "Quit" })
 vim.keymap.set("n", "<leader>a", "<cmd>wqa<cr>", { desc = "Save all and quit" })
